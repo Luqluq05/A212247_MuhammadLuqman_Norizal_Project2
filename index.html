@@ -154,6 +154,8 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
 .p1 .shots figcaption{color:rgb(255 255 255 / .85)}
 .p2 .shots figcaption{color:var(--soil)}
 .p1 .no-shot{border-color:#fff;color:#fff}
+.shots figure.wide{grid-column:1/-1}   /* landscape screenshots use the full width */
+.shots figure.wide .no-shot{aspect-ratio:16/9}
 @media (max-width:480px){.project .shots{grid-template-columns:1fr 1fr}}
 
 /* ?check list */
@@ -345,12 +347,12 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
         </div>
         <div class="shots">
           <figure>
-            <a href="images/lab1-1.png" target="_blank"><img src="images/lab1-1.png" alt="Lab 1 screenshot: Home screen header: date, greeting and "You're all caught up""></a>
-            <figcaption>Lab 1: Home screen header: date, greeting and "You're all caught up"</figcaption>
+            <a href="images/lab1-1.jpg" target="_blank"><img src="images/lab1-1.png" alt="Lab 1 screenshot: The reference app, MyStudyLife, whose main screen I studied"></a>
+            <figcaption>Lab 1: The reference app, MyStudyLife, whose main screen I studied</figcaption>
           </figure>
           <figure>
-            <a href="images/lab1-2.png" target="_blank"><img src="images/lab1-2.png" alt="Lab 1 screenshot: Quick action rows and the + button, built with Row, Column and Box"></a>
-            <figcaption>Lab 1: Quick action rows and the + button, built with Row, Column and Box</figcaption>
+            <a href="images/lab1-2.png" target="_blank"><img src="images/lab1-2.png" alt="Lab 1 screenshot: My version of the main screen, rebuilt with Row, Column and Box and my own colours"></a>
+            <figcaption>Lab 1: My version of the main screen, rebuilt with Row, Column and Box and my own colours</figcaption>
           </figure>
         </div>
       </article>
@@ -566,7 +568,7 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
             <a href="images/p2-6.png" target="_blank"><img src="images/p2-6.png" alt="Project 2 screenshot: Who recommended a book"></a>
             <figcaption>Project 2: Who recommended a book</figcaption>
           </figure>
-          <figure>
+          <figure class="wide">
             <a href="images/p2-7.png" target="_blank"><img src="images/p2-7.png" alt="Project 2 screenshot: Shared book in the Firestore console"></a>
             <figcaption>Project 2: Shared book in the Firestore console</figcaption>
           </figure>
