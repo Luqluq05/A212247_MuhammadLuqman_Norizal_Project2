@@ -13,10 +13,10 @@
   1. Text:        search for "[" and type over each [bracketed slot], brackets included.
   2. Videos:      search for "VIDEO_ID" and replace it with the YouTube video ID, or paste the whole link into src="".
   3. Screenshots: make a folder named "images" next to this file and add
-                  lab1-1.png, lab1-2.png, lab2-1.png ... lab5-2.png (small letters, .png).
+                  lab1-1.png ... lab5-2.png, lab4-3.png, p1-1.png ... p1-6.png and p2-1.png ... p2-8.png (small letters, .png).
                   Change the captions if your screenshots show something else.
-  4. Links:       search for "LABS_FOLDER_LINK" and paste your labs folder link (it appears twice).
-                  Check that both GitHub project links match your real repo names.
+  4. Links:       all GitHub links point to the TM2213-Mobile-App-Tasks repo. If your branch is
+                  called "main", search for "/tree/master/" and change it to "/tree/main/".
 -->
 
 <style>
@@ -147,6 +147,14 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
 .p2 .btn{background:var(--soil);color:#fff}
 .btn:hover{text-decoration:underline}
 .btn svg{width:20px;height:20px}
+
+/* Project screenshots */
+.project .shots{margin-top:12px;grid-template-columns:repeat(3,1fr);gap:12px}
+.project .shots img{border-color:transparent}
+.p1 .shots figcaption{color:rgb(255 255 255 / .85)}
+.p2 .shots figcaption{color:var(--soil)}
+.p1 .no-shot{border-color:#fff;color:#fff}
+@media (max-width:480px){.project .shots{grid-template-columns:1fr 1fr}}
 
 /* ?check list */
 .todo{position:fixed;right:16px;bottom:16px;z-index:30;width:min(360px,calc(100vw - 32px));max-height:60vh;overflow:auto;padding:18px 20px;background:#fff;color:var(--ink);border:3px solid var(--sdg);border-radius:14px}
@@ -300,7 +308,7 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
         <dl class="facts">
           <dt>Matric no.</dt><dd>A212247</dd>
           <dt>Programme</dt><dd><span class="slot">[Your degree programme]</span></dd>
-          <dt>Course</dt><dd>TTTM2213 Mobile Application Programming</dd>
+          <dt>Course</dt><dd>TM2213 Mobile Application Programming</dd>
           <dt>Instructor</dt><dd>Mohamad Norizal bin Abdullah</dd>
           <dt>Submission</dt><dd class="long">A212247_MuhammadLuqman_Norizal_Project2</dd>
         </dl>
@@ -320,7 +328,7 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
 <section class="labs" id="labs" aria-labelledby="labs-h">
   <div class="wrap">
     <h2 id="labs-h">Five labs, from seed to tree</h2>
-    <p class="lede">Each lab builds on the one before it, starting with a single screen and ending with a database. Select a screenshot to see it full size. <a href="LABS_FOLDER_LINK" target="_blank" rel="noopener">Open the labs folder</a></p>
+    <p class="lede">Each lab builds on the one before it, starting with a single screen and ending with a database. Select a screenshot to see it full size. <a href="https://github.com/Luqluq05/TM2213-Mobile-App-Tasks" target="_blank" rel="noopener">Open all labs on GitHub</a></p>
 
     <div class="stem">
       <!-- LAB 1 -->
@@ -337,12 +345,12 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
         </div>
         <div class="shots">
           <figure>
-            <a href="images/lab1-1.png" target="_blank"><img src="images/lab1-1.png" alt="Lab 1 screenshot: Layout built with Row, Column and Box"></a>
-            <figcaption>Lab 1: Layout built with Row, Column and Box</figcaption>
+            <a href="images/lab1-1.png" target="_blank"><img src="images/lab1-1.png" alt="Lab 1 screenshot: Home screen header: date, greeting and "You're all caught up""></a>
+            <figcaption>Lab 1: Home screen header: date, greeting and "You're all caught up"</figcaption>
           </figure>
           <figure>
-            <a href="images/lab1-2.png" target="_blank"><img src="images/lab1-2.png" alt="Lab 1 screenshot: Spacing and size set with Modifiers"></a>
-            <figcaption>Lab 1: Spacing and size set with Modifiers</figcaption>
+            <a href="images/lab1-2.png" target="_blank"><img src="images/lab1-2.png" alt="Lab 1 screenshot: Quick action rows and the + button, built with Row, Column and Box"></a>
+            <figcaption>Lab 1: Quick action rows and the + button, built with Row, Column and Box</figcaption>
           </figure>
         </div>
       </article>
@@ -361,12 +369,12 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
         </div>
         <div class="shots">
           <figure>
-            <a href="images/lab2-1.png" target="_blank"><img src="images/lab2-1.png" alt="Lab 2 screenshot: Before typing in the text field"></a>
-            <figcaption>Lab 2: Before typing in the text field</figcaption>
+            <a href="images/lab2-1.png" target="_blank"><img src="images/lab2-1.png" alt="Lab 2 screenshot: Name field before updating the greeting"></a>
+            <figcaption>Lab 2: Name field before updating the greeting</figcaption>
           </figure>
           <figure>
-            <a href="images/lab2-2.png" target="_blank"><img src="images/lab2-2.png" alt="Lab 2 screenshot: After pressing the button"></a>
-            <figcaption>Lab 2: After pressing the button</figcaption>
+            <a href="images/lab2-2.png" target="_blank"><img src="images/lab2-2.png" alt="Lab 2 screenshot: Greeting updated after pressing Update Greeting"></a>
+            <figcaption>Lab 2: Greeting updated after pressing Update Greeting</figcaption>
           </figure>
         </div>
       </article>
@@ -385,12 +393,12 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
         </div>
         <div class="shots">
           <figure>
-            <a href="images/lab3-1.png" target="_blank"><img src="images/lab3-1.png" alt="Lab 3 screenshot: Screen with the custom theme"></a>
-            <figcaption>Lab 3: Screen with the custom theme</figcaption>
+            <a href="images/lab3-1.png" target="_blank"><img src="images/lab3-1.png" alt="Lab 3 screenshot: Home screen with the custom colour theme and Cards"></a>
+            <figcaption>Lab 3: Home screen with the custom colour theme and Cards</figcaption>
           </figure>
           <figure>
-            <a href="images/lab3-2.png" target="_blank"><img src="images/lab3-2.png" alt="Lab 3 screenshot: Card and animation in use"></a>
-            <figcaption>Lab 3: Card and animation in use</figcaption>
+            <a href="images/lab3-2.png" target="_blank"><img src="images/lab3-2.png" alt="Lab 3 screenshot: Quick action Card expanded with animateContentSize"></a>
+            <figcaption>Lab 3: Quick action Card expanded with animateContentSize</figcaption>
           </figure>
         </div>
       </article>
@@ -409,12 +417,16 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
         </div>
         <div class="shots">
           <figure>
-            <a href="images/lab4-1.png" target="_blank"><img src="images/lab4-1.png" alt="Lab 4 screenshot: First screen"></a>
-            <figcaption>Lab 4: First screen</figcaption>
+            <a href="images/lab4-1.png" target="_blank"><img src="images/lab4-1.png" alt="Lab 4 screenshot: Home screen"></a>
+            <figcaption>Lab 4: Home screen</figcaption>
           </figure>
           <figure>
-            <a href="images/lab4-2.png" target="_blank"><img src="images/lab4-2.png" alt="Lab 4 screenshot: Second screen with the shared data"></a>
-            <figcaption>Lab 4: Second screen with the shared data</figcaption>
+            <a href="images/lab4-2.png" target="_blank"><img src="images/lab4-2.png" alt="Lab 4 screenshot: Add task form"></a>
+            <figcaption>Lab 4: Add task form</figcaption>
+          </figure>
+          <figure>
+            <a href="images/lab4-3.png" target="_blank"><img src="images/lab4-3.png" alt="Lab 4 screenshot: Task details, showing data shared through the ViewModel"></a>
+            <figcaption>Lab 4: Task details, showing data shared through the ViewModel</figcaption>
           </figure>
         </div>
       </article>
@@ -433,12 +445,12 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
         </div>
         <div class="shots">
           <figure>
-            <a href="images/lab5-1.png" target="_blank"><img src="images/lab5-1.png" alt="Lab 5 screenshot: Data being added"></a>
-            <figcaption>Lab 5: Data being added</figcaption>
+            <a href="images/lab5-1.png" target="_blank"><img src="images/lab5-1.png" alt="Lab 5 screenshot: Task added and shown on the Home screen"></a>
+            <figcaption>Lab 5: Task added and shown on the Home screen</figcaption>
           </figure>
           <figure>
-            <a href="images/lab5-2.png" target="_blank"><img src="images/lab5-2.png" alt="Lab 5 screenshot: Data still there after reopening the app"></a>
-            <figcaption>Lab 5: Data still there after reopening the app</figcaption>
+            <a href="images/lab5-2.png" target="_blank"><img src="images/lab5-2.png" alt="Lab 5 screenshot: Task still there after closing and reopening the app"></a>
+            <figcaption>Lab 5: Task still there after closing and reopening the app</figcaption>
           </figure>
         </div>
       </article>
@@ -471,9 +483,36 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
           <li><b>Classes:</b> weekly timetable</li>
           <li><b>Progress:</b> completion rate and growth stage</li>
         </ul>
+        <h4>Screenshots</h4>
+        <div class="shots">
+          <figure>
+            <a href="images/p1-1.png" target="_blank"><img src="images/p1-1.png" alt="Project 1 screenshot: Home"></a>
+            <figcaption>Project 1: Home</figcaption>
+          </figure>
+          <figure>
+            <a href="images/p1-2.png" target="_blank"><img src="images/p1-2.png" alt="Project 1 screenshot: Tasks"></a>
+            <figcaption>Project 1: Tasks</figcaption>
+          </figure>
+          <figure>
+            <a href="images/p1-3.png" target="_blank"><img src="images/p1-3.png" alt="Project 1 screenshot: Add task"></a>
+            <figcaption>Project 1: Add task</figcaption>
+          </figure>
+          <figure>
+            <a href="images/p1-4.png" target="_blank"><img src="images/p1-4.png" alt="Project 1 screenshot: Task details"></a>
+            <figcaption>Project 1: Task details</figcaption>
+          </figure>
+          <figure>
+            <a href="images/p1-5.png" target="_blank"><img src="images/p1-5.png" alt="Project 1 screenshot: Classes"></a>
+            <figcaption>Project 1: Classes</figcaption>
+          </figure>
+          <figure>
+            <a href="images/p1-6.png" target="_blank"><img src="images/p1-6.png" alt="Project 1 screenshot: Progress"></a>
+            <figcaption>Project 1: Progress</figcaption>
+          </figure>
+        </div>
         <h4>Lessons learned</h4>
         <p>I learned how Navigation Compose and one shared ViewModel hold a multi-screen app together: marking a task as done on one screen also grows the sapling on another. Tasks lived only in memory, so I saw why an app needs real storage. The feedback I received was to let users edit a task, which taught me to plan for changing data as well as adding and deleting it.</p>
-        <div class="btn-row"><a class="btn" href="https://github.com/Luqluq05/A212247_MuhammadLuqman_Norizal_Project1" target="_blank" rel="noopener" aria-label="View Project 1 on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>View on GitHub</a></div>
+        <div class="btn-row"><a class="btn" href="https://github.com/Luqluq05/TM2213-Mobile-App-Tasks/tree/master/A212247_MuhammadLuqman_Norizal_Project1" target="_blank" rel="noopener" aria-label="View Project 1 on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>View on GitHub</a></div>
       </article>
 
       <!-- PROJECT 2 -->
@@ -483,7 +522,7 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
         </div>
         <h3>StudySapling, version 2</h3>
         <p class="which">Project 2: Lab 5, API, sensors and cloud</p>
-        <p>The same study planner, now with a bookshelf. Scan a book, save it, and share it with other students.</p>
+        <p>The same study planner, now with student accounts and a bookshelf. Scan a book, save it, and share it with other students.</p>
         <h4>Problem statement</h4>
         <p>Students also need books to learn, but typing in book details by hand is slow, and it is hard to know which books other students have. StudySapling supports SDG 4 by letting students scan an ISBN barcode, get the book's details automatically, and list books on a shared community shelf.</p>
         <h4>How a book moves through the app</h4>
@@ -493,9 +532,52 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
           <li><b>Save:</b> Room keeps it on a private bookshelf that works offline</li>
           <li><b>Share:</b> Firebase Firestore puts it on the community shelf</li>
         </ol>
+        <h4>Ten screens</h4>
+        <ul>
+          <li><b>Login:</b> register and log in with Firebase Authentication</li>
+          <li><b>Home, Tasks, Add / edit task, Task details, Classes, Progress:</b> from Project 1, now saved in Room for each account, and tasks can be edited</li>
+          <li><b>Scan book:</b> camera barcode scanner and Open Library API</li>
+          <li><b>My bookshelf:</b> private books saved in Room</li>
+          <li><b>Community shelf:</b> shared books in Firestore, with a count of how many students recommended each one</li>
+        </ul>
+        <h4>Screenshots</h4>
+        <div class="shots">
+          <figure>
+            <a href="images/p2-1.png" target="_blank"><img src="images/p2-1.png" alt="Project 2 screenshot: Login with Firebase Authentication"></a>
+            <figcaption>Project 2: Login with Firebase Authentication</figcaption>
+          </figure>
+          <figure>
+            <a href="images/p2-2.png" target="_blank"><img src="images/p2-2.png" alt="Project 2 screenshot: Camera scanning an ISBN barcode"></a>
+            <figcaption>Project 2: Camera scanning an ISBN barcode</figcaption>
+          </figure>
+          <figure>
+            <a href="images/p2-3.png" target="_blank"><img src="images/p2-3.png" alt="Project 2 screenshot: Book details loaded from the Open Library API"></a>
+            <figcaption>Project 2: Book details loaded from the Open Library API</figcaption>
+          </figure>
+          <figure>
+            <a href="images/p2-4.png" target="_blank"><img src="images/p2-4.png" alt="Project 2 screenshot: My bookshelf, saved in Room"></a>
+            <figcaption>Project 2: My bookshelf, saved in Room</figcaption>
+          </figure>
+          <figure>
+            <a href="images/p2-5.png" target="_blank"><img src="images/p2-5.png" alt="Project 2 screenshot: Community shelf with recommendation counts"></a>
+            <figcaption>Project 2: Community shelf with recommendation counts</figcaption>
+          </figure>
+          <figure>
+            <a href="images/p2-6.png" target="_blank"><img src="images/p2-6.png" alt="Project 2 screenshot: Who recommended a book"></a>
+            <figcaption>Project 2: Who recommended a book</figcaption>
+          </figure>
+          <figure>
+            <a href="images/p2-7.png" target="_blank"><img src="images/p2-7.png" alt="Project 2 screenshot: Shared book in the Firestore console"></a>
+            <figcaption>Project 2: Shared book in the Firestore console</figcaption>
+          </figure>
+          <figure>
+            <a href="images/p2-8.png" target="_blank"><img src="images/p2-8.png" alt="Project 2 screenshot: Edit task form (Project 1 feedback)"></a>
+            <figcaption>Project 2: Edit task form (Project 1 feedback)</figcaption>
+          </figure>
+        </div>
         <h4>Lessons learned</h4>
-        <p>I learned to connect a sensor, a web API, a local database and a cloud database in one flow, where each step depends on the one before it. The clearest lesson was choosing where data belongs: personal books stay in Room so they are available offline, while shared books go to Firestore so other students can see them.</p>
-        <div class="btn-row"><a class="btn" href="https://github.com/Luqluq05/A212247_MuhammadLuqman_Norizal_Project2" target="_blank" rel="noopener" aria-label="View Project 2 on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>View on GitHub</a></div>
+        <p>I learned to connect a sensor, a web API, a local database and a cloud database in one flow, where each step depends on the one before it. The clearest lesson was choosing where data belongs: personal books stay in Room so they are available offline, while shared books go to Firestore so other students can see them. Adding accounts taught me to keep each student's data separate, and a Repository let me add a cloud backup without changing the screens.</p>
+        <div class="btn-row"><a class="btn" href="https://github.com/Luqluq05/TM2213-Mobile-App-Tasks/tree/master/A212247_MuhammadLuqman_Norizal_Project2" target="_blank" rel="noopener" aria-label="View Project 2 on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>View on GitHub</a></div>
       </article>
 
     </div>
@@ -510,7 +592,7 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
       <h3>How I grew</h3>
       <p>In Lab 1, I was working out how Row, Column and Box fit together on one screen. Each lab then added a layer: state in Lab 2, a consistent theme in Lab 3, several screens in Lab 4 and saved data in Lab 5. Project 1 turned the first four into a six-screen app, and Project 2 took it beyond the phone with an API, the camera and the cloud.</p>
       <h3>What challenged me</h3>
-      <p>Layouts were my first challenge, and experimenting with them taught me more than reading about them. The harder challenge was connecting parts that each work alone, such as a scanner, an API and two databases, so that data moves correctly from one to the next. <span class="slot">[Describe one real problem you hit in Project 2 and how you fixed it, 1–2 sentences.]</span></p>
+      <p>Layouts were my first challenge, and experimenting with them taught me more than reading about them. The harder challenge was connecting parts that each work alone, such as a scanner, an API and two databases, so that data moves correctly from one to the next. One real example: shared books kept disappearing from the community shelf. The Firestore database had not been created yet, and the app also started listening before the user had logged in, so I created the database and started the listener only after login.</p>
       <h3>What it means for SDG 4</h3>
       <p>Working on one goal across two projects changed how I see quality education. Project 1 looked at a student's own habits: planning work and finishing it. Project 2 looks at access, because a book that one student has finished with can help another. I now think about who a feature helps before I think about how to build it.</p>
     </div>
@@ -544,14 +626,15 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
           <li>Room, with Entity and DAO</li>
           <li>Repository pattern</li>
           <li>Firebase Firestore</li>
+          <li>Firebase Authentication</li>
         </ul>
       </div>
       <div>
         <h3>API and camera</h3>
         <ul>
           <li>REST APIs</li>
-          <li><span class="slot">[Retrofit, or what you used to call the API]</span></li>
-          <li><span class="slot">[ML Kit or CameraX, whichever scans the ISBN]</span></li>
+          <li>Retrofit with Gson</li>
+          <li>Google ML Kit barcode scanner</li>
         </ul>
       </div>
       <div>
@@ -578,7 +661,9 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
           <li><a href="https://developer.android.com/develop/ui/compose/navigation">Navigation Compose</a>, for moving between screens</li>
           <li><a href="https://developer.android.com/topic/libraries/architecture/viewmodel">ViewModel</a>, for sharing state across screens</li>
           <li><a href="https://developer.android.com/training/data-storage/room">Room</a>, for storing data on the phone</li>
-          <li><a href="https://firebase.google.com/docs/firestore">Firebase Firestore</a>, for the shared community shelf</li>
+          <li><a href="https://firebase.google.com/docs/firestore">Firebase Firestore</a>, for the shared community shelf and cloud backup</li>
+          <li><a href="https://firebase.google.com/docs/auth">Firebase Authentication</a>, for student accounts</li>
+          <li><a href="https://square.github.io/retrofit/">Retrofit</a>, for calling the Open Library API</li>
           <li><a href="https://openlibrary.org/developers/api">Open Library API</a>, for book details by ISBN</li>
           <li><a href="https://developers.google.com/ml-kit/vision/barcode-scanning/android">ML Kit barcode scanning guide</a>, for reading ISBN barcodes</li>
           <li><a href="https://m3.material.io/theme-builder/">Material Theme Builder</a>, for the app's colour scheme</li>
@@ -587,13 +672,13 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
       <div>
         <h3>Folders and code</h3>
         <ul class="folders">
-          <li><a href="LABS_FOLDER_LINK" target="_blank" rel="noopener">Labs 1 to 5 folder</a></li>
-          <li><a href="https://github.com/Luqluq05/A212247_MuhammadLuqman_Norizal_Project1" target="_blank" rel="noopener">Project 1 on GitHub</a></li>
-          <li><a href="https://github.com/Luqluq05/A212247_MuhammadLuqman_Norizal_Project2" target="_blank" rel="noopener">Project 2 on GitHub</a></li>
+          <li><a href="https://github.com/Luqluq05/TM2213-Mobile-App-Tasks" target="_blank" rel="noopener">All labs and projects (GitHub)</a></li>
+          <li><a href="https://github.com/Luqluq05/TM2213-Mobile-App-Tasks/tree/master/A212247_MuhammadLuqman_Norizal_Project1" target="_blank" rel="noopener">Project 1 on GitHub</a></li>
+          <li><a href="https://github.com/Luqluq05/TM2213-Mobile-App-Tasks/tree/master/A212247_MuhammadLuqman_Norizal_Project2" target="_blank" rel="noopener">Project 2 on GitHub</a></li>
         </ul>
         <h3>AI assistance</h3>
         <p>I used Claude, an AI assistant by Anthropic, for help with Projects 1 and 2, to generate the HTML and CSS of this page, and to draft and edit its text.</p>
-        <p><span class="slot">[Say how you checked and understood what the AI gave you, 1 sentence.]</span></p>
+        <p><span class="slot">[Say how you checked and understood what the AI gave you, 1 sentence. For example: I tested every feature on my phone and read through the code until I could explain and change it myself.]</span></p>
       </div>
     </div>
   </div>
