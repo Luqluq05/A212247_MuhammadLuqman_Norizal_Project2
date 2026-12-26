@@ -67,7 +67,9 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
 .hero{background:var(--mint);color:var(--soil);overflow:hidden}
 .sky{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,4vw,56px);align-items:end}
 .intro{padding-block:clamp(48px,8vw,104px)}
-.hero h1{font-size:clamp(2.7rem,6.3vw,5rem);font-weight:800;letter-spacing:-.025em;line-height:.98}
+.hero h1{max-width:13ch;margin-top:18px;font-size:clamp(2.4rem,5vw,4.1rem);font-weight:800;letter-spacing:-.02em;line-height:1.02;text-transform:none}
+.hero h1 em{font-style:normal;color:var(--leaf)}
+.eyebrow{display:inline-block;white-space:nowrap;padding:6px 14px;border-radius:99px;background:var(--soil);color:var(--mint);font-weight:600;font-size:.9rem;letter-spacing:.02em}
 .intro p{max-width:46ch;margin-top:20px;font-size:1.2rem}
 .goals{margin-top:20px;max-width:48ch}
 .goals h2{font-size:1.3rem;letter-spacing:0}
@@ -288,8 +290,9 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
 <section class="hero" id="home" aria-labelledby="name">
   <div class="sky wrap">
     <div class="intro">
-      <h1 id="name">MUHAMMAD LUQMAN BIN MOHAMAD JAMAL</h1>
-      <p>I am a student at Universiti Kebangsaan Malaysia (UKM). This portfolio follows my progress in Android development with Kotlin and Jetpack Compose, from my first layout to an app that uses a database, a web API, the camera and the cloud.</p>
+      <p class="eyebrow">StudySapling</p>
+      <h1 id="name">From a single screen to a <em>growing</em> Android app.</h1>
+      <p>Hi, I'm <strong>Muhammad Luqman bin Mohamad Jamal</strong>, a student at Universiti Kebangsaan Malaysia (UKM). This portfolio follows my progress in Android development with Kotlin and Jetpack Compose, from my first layout to an app that uses a database, a web API, the camera and the cloud.</p>
       <div class="goals">
         <h2>My learning goals</h2>
         <ul>
@@ -319,6 +322,7 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
       </div>
       <div class="about">
         <dl class="facts">
+          <dt>Name</dt><dd>Muhammad Luqman bin Mohamad Jamal</dd>
           <dt>Matric no.</dt><dd>A212247</dd>
           <dt>Set</dt><dd><span class="slot">3CS-ST</span></dd>
           <dt>Course</dt><dd>TTTM2213 Mobile Application Programming</dd>
