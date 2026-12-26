@@ -3,17 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Muhammad Luqman | Mobile Application Programming e-Portfolio</title>
+<title>A212247_MuhammadLuqman_Norizal_Project2 | e-Portfolio</title>
 <meta name="description" content="e-Portfolio of Muhammad Luqman bin Mohamad Jamal (A212247): Android labs, projects and reflections for SDG 4, Quality Education.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 30V15M16 18C6 18 4 11 4 6c8 0 12 4 12 12Zm0-3c0-7 4-11 12-11 0 7-4 11-12 11Z' fill='%23066B5B' stroke='%23066B5B' stroke-width='2'/%3E%3C/svg%3E">
 
 <!--
-  HOW TO FILL THIS IN
-  1. Text: search for "[" and type over each [bracketed slot], brackets included.
-     The dashed highlight disappears by itself once the brackets are gone.
-  2. Videos: search for "VIDEO_ID" and replace it with your YouTube video ID.
-     Pasting a whole YouTube link into src="" also works.
-  3. GitHub: search for "PROJECT1_REPO" and "PROJECT2_REPO" and put in your repo names.
+  HOW TO FINISH THIS PAGE
+  Open the page with ?check at the end of the address (index.html?check) to list what is still missing.
+  1. Text:        search for "[" and type over each [bracketed slot], brackets included.
+  2. Videos:      search for "VIDEO_ID" and replace it with the YouTube video ID, or paste the whole link into src="".
+  3. Screenshots: make a folder named "images" next to this file and add
+                  lab1-1.png, lab1-2.png, lab2-1.png ... lab5-2.png (small letters, .png).
+                  Change the captions if your screenshots show something else.
+  4. Links:       search for "LABS_FOLDER_LINK" and paste your labs folder link (it appears twice).
+                  Check that both GitHub project links match your real repo names.
 -->
 
 <style>
@@ -65,7 +68,11 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
 .sky{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,4vw,56px);align-items:end}
 .intro{padding-block:clamp(48px,8vw,104px)}
 .hero h1{font-size:clamp(2.7rem,6.3vw,5rem);font-weight:800;letter-spacing:-.025em;line-height:.98}
-.intro p{max-width:46ch;margin-top:24px;font-size:1.2rem}
+.intro p{max-width:46ch;margin-top:20px;font-size:1.2rem}
+.goals{margin-top:20px;max-width:48ch}
+.goals h2{font-size:1.3rem;letter-spacing:0}
+.goals ul{list-style:disc;padding-left:1.2em;margin-top:6px}
+.goals li{padding-block:2px}
 .tree{display:grid;padding-top:32px}
 .tree svg{grid-area:1/1;display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 100%;transition:transform .5s cubic-bezier(.3,1.35,.5,1),opacity .2s}
 .tree svg:not(.on){transform:scale(.35);opacity:0;visibility:hidden}
@@ -79,6 +86,7 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:10px 24px}
 .facts dt{color:#84D6C2}
 .facts dd{font-weight:600}
+.long{overflow-wrap:anywhere}
 .sdg{display:flex;gap:18px;align-items:flex-start}
 .sdg-no{flex:none;display:grid;place-items:center;width:84px;height:84px;background:var(--sdg);font:800 3.2rem/1 var(--display)}
 .sdg h2{font-size:1.5rem;letter-spacing:0}
@@ -88,7 +96,7 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
 /* Labs: one stem that thickens as the plant grows */
 .labs{padding-block:clamp(64px,9vw,112px)}
 .stem{margin-top:clamp(36px,5vw,56px)}
-.lab{position:relative;display:grid;grid-template-columns:132px minmax(0,1fr) minmax(0,1.15fr);gap:0 clamp(20px,3vw,40px);padding-bottom:clamp(48px,6vw,72px)}
+.lab{position:relative;display:grid;grid-template-columns:132px minmax(0,1.35fr) minmax(0,1fr);gap:0 clamp(20px,3vw,40px);padding-bottom:clamp(48px,6vw,72px)}
 .lab::before{content:"";position:absolute;left:66px;top:66px;bottom:-66px;width:var(--w);transform:translateX(-50%);background:var(--leaf)}
 .lab:last-child{padding-bottom:0}
 .lab:last-child::before{display:none}
@@ -99,12 +107,24 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
 .lab-text>p{margin-top:8px;color:var(--ink-soft)}
 .lab-text h4,.project h4{margin:20px 0 0;font:700 1.0625rem var(--display)}
 .lab-text h4+p{margin-top:4px;color:var(--ink)}
+.lab-text .video{margin-top:16px}
 
 /* Videos */
 .video{position:relative;aspect-ratio:16/9;background:var(--soil);border-radius:10px;overflow:hidden}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .video .empty{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;padding:16px;text-align:center;color:var(--mint);background:var(--soil)}
 .empty svg{width:44px;height:44px}
+
+.yt{display:inline-block;margin-top:8px;font-weight:500}
+.p1 .yt{color:#fff}.p2 .yt{color:var(--soil)}
+
+/* Screenshots */
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:start}
+.shots figure{margin:0}
+.shots a{display:block;border-radius:14px}
+.shots img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.shots figcaption{margin-top:8px;font-size:.95rem;line-height:1.4;color:var(--ink-soft)}
+.no-shot{display:grid;place-content:center;aspect-ratio:9/18;padding:10px;text-align:center;border:2px dashed var(--leaf);border-radius:14px;color:var(--leaf-deep);font-size:.95rem;line-height:1.4;overflow-wrap:anywhere}
 
 /* Projects */
 .projects{padding-block:clamp(64px,9vw,112px);background:#DBE5E0}
@@ -117,16 +137,28 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
 .project p{margin-top:6px}
 .project .which+p{margin-top:14px}
 .btn{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;padding:12px 22px;border-radius:99px;font-weight:600;text-decoration:none}
+.project ol,.project ul{margin-top:8px}
+.project li{padding-block:8px;border-top:1px solid currentColor}
+.p1 li{border-color:rgb(255 255 255 / .35)}
+.p2 li{border-color:rgb(0 51 42 / .3)}
+.project li b{font-weight:700}
 .btn-row{margin-top:auto;padding-top:28px;display:flex}
 .p1 .btn{background:#fff;color:var(--leaf-deep)}
 .p2 .btn{background:var(--soil);color:#fff}
 .btn:hover{text-decoration:underline}
 .btn svg{width:20px;height:20px}
 
+/* ?check list */
+.todo{position:fixed;right:16px;bottom:16px;z-index:30;width:min(360px,calc(100vw - 32px));max-height:60vh;overflow:auto;padding:18px 20px;background:#fff;color:var(--ink);border:3px solid var(--sdg);border-radius:14px}
+.todo ol{list-style:decimal;padding-left:1.4em}
+.todo li{padding-block:3px}
+
 /* Reflection, skills, resources */
 .reflection{padding-block:clamp(72px,10vw,128px)}
 .reflection .wrap{display:grid;grid-template-columns:1fr 2fr;gap:24px clamp(24px,5vw,72px)}
-.reflection p{font-size:clamp(1.25rem,2.1vw,1.6rem);line-height:1.5;max-width:52ch}
+.reflection h3{font-size:1.5rem;font-weight:700}
+.reflection h3:not(:first-child){margin-top:36px}
+.reflection p{margin-top:10px;font-size:1.2rem;line-height:1.6;max-width:62ch}
 .skills{padding-block:clamp(64px,8vw,104px);background:var(--mint);color:var(--soil)}
 .skillset{display:grid;grid-template-columns:repeat(3,1fr);gap:32px clamp(24px,4vw,56px);margin-top:36px}
 .skillset h3{font-size:1.2rem;font-weight:700;padding-bottom:12px;border-bottom:3px solid var(--leaf)}
@@ -137,6 +169,7 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
 .res li{padding-block:10px;border-bottom:1px solid var(--line)}
 .res li a{font-weight:600}
 .res p+p{margin-top:12px}
+.folders{margin-bottom:36px}
 .site-footer{background:var(--soil);color:#fff;padding-block:36px}
 .site-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px}
 .site-footer strong{font:700 1.2rem var(--display)}
@@ -157,7 +190,7 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
   .lab{grid-template-columns:72px minmax(0,1fr)}
   .lab::before{left:36px;top:36px;bottom:-36px}
   .stage{width:72px;height:72px;border-width:3px}
-  .lab .video{grid-column:2;margin-top:20px}
+  .shots{grid-column:2;margin-top:20px;max-width:380px}
 }
 @media (max-width:480px){
   .lab{grid-template-columns:52px minmax(0,1fr);column-gap:14px}
@@ -235,7 +268,15 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
   <div class="sky wrap">
     <div class="intro">
       <h1 id="name">Muhammad Luqman bin Mohamad Jamal</h1>
-      <p><span class="slot">[Write your introduction here, 2–3 sentences: who you are, what you study, and what this portfolio shows.]</span></p>
+      <p>I am a student at Universiti Kebangsaan Malaysia (UKM). This portfolio follows my progress in Android development with Kotlin and Jetpack Compose, from my first layout to an app that uses a database, a web API, the camera and the cloud.</p>
+      <div class="goals">
+        <h2>My learning goals</h2>
+        <ul>
+          <li>Build complete Android apps with Kotlin and Jetpack Compose.</li>
+          <li>Connect an app to stored data, online services and phone hardware.</li>
+          <li>Use those skills to make tools that help students learn.</li>
+        </ul>
+      </div>
     </div>
     <div class="tree" id="tree" role="img" aria-label="Illustration of a plant that grows from a seed into a fruiting tree">
       <svg viewBox="0 0 240 240"><use href="#seed"/></svg>
@@ -258,14 +299,16 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
       <div class="about">
         <dl class="facts">
           <dt>Matric no.</dt><dd>A212247</dd>
-          <dt>Programme</dt><dd>TTTM2213 Mobile Application Programming</dd>
+          <dt>Programme</dt><dd><span class="slot">[Your degree programme]</span></dd>
+          <dt>Course</dt><dd>TTTM2213 Mobile Application Programming</dd>
           <dt>Instructor</dt><dd>Mohamad Norizal bin Abdullah</dd>
+          <dt>Submission</dt><dd class="long">A212247_MuhammadLuqman_Norizal_Project2</dd>
         </dl>
         <div class="sdg">
           <div class="sdg-no" aria-hidden="true">4</div>
           <div>
             <h2>SDG 4: Quality Education</h2>
-            <p>I chose this goal because <span class="slot">[one-line statement]</span></p>
+            <p>I chose this goal because good study habits and easier access to books help every student keep learning.</p>
           </div>
         </div>
       </div>
@@ -277,7 +320,7 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
 <section class="labs" id="labs" aria-labelledby="labs-h">
   <div class="wrap">
     <h2 id="labs-h">Five labs, from seed to tree</h2>
-    <p class="lede">Each lab builds on the one before it, starting with a single screen and ending with a database.</p>
+    <p class="lede">Each lab builds on the one before it, starting with a single screen and ending with a database. Select a screenshot to see it full size. <a href="LABS_FOLDER_LINK" target="_blank" rel="noopener">Open the labs folder</a></p>
 
     <div class="stem">
       <!-- LAB 1 -->
@@ -285,12 +328,22 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
         <div class="stage" aria-hidden="true"><svg viewBox="0 0 240 240"><use href="#seed"/></svg></div>
         <div class="lab-text">
           <h3>Lab 1: UI</h3>
-          <p>Building a first screen out of basic interface elements.</p>
+          <p>Basic layout with Jetpack Compose.</p>
+          <div class="video">
+            <iframe src="https://www.youtube.com/embed/LAB1_VIDEO_ID" title="Lab 1 video: UI" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
           <h4>Reflection</h4>
-          <p><span class="slot">[Write your Lab 1 reflection, 2–3 sentences.]</span></p>
+          <p>This lab introduced Row, Column, Box and Modifiers. At first I found it hard to see how they fit together, and trying them in different combinations is what made it clear. I still use the same pieces in StudySapling, where the Home screen is a scrolling Column with a Row for its header.</p>
         </div>
-        <div class="video">
-          <iframe src="https://www.youtube.com/embed/LAB1_VIDEO_ID" title="Lab 1 video: UI" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <div class="shots">
+          <figure>
+            <a href="images/lab1-1.png" target="_blank"><img src="images/lab1-1.png" alt="Lab 1 screenshot: Layout built with Row, Column and Box"></a>
+            <figcaption>Lab 1: Layout built with Row, Column and Box</figcaption>
+          </figure>
+          <figure>
+            <a href="images/lab1-2.png" target="_blank"><img src="images/lab1-2.png" alt="Lab 1 screenshot: Spacing and size set with Modifiers"></a>
+            <figcaption>Lab 1: Spacing and size set with Modifiers</figcaption>
+          </figure>
         </div>
       </article>
 
@@ -299,12 +352,22 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
         <div class="stage" aria-hidden="true"><svg viewBox="0 0 240 240"><use href="#sprout"/></svg></div>
         <div class="lab-text">
           <h3>Lab 2: Interaction</h3>
-          <p>Making the screen respond to taps and typed input.</p>
+          <p>Interaction and state.</p>
+          <div class="video">
+            <iframe src="https://www.youtube.com/embed/LAB2_VIDEO_ID" title="Lab 2 video: Interaction" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
           <h4>Reflection</h4>
-          <p><span class="slot">[Write your Lab 2 reflection, 2–3 sentences.]</span></p>
+          <p>This lab turned my static layout into a screen that responds, using TextField, Button and state. I learned that remember keeps a value while the screen redraws, and mutableStateOf tells Compose when to redraw it. The Add task form in StudySapling works this way, and shows a message if the title or due date is empty.</p>
         </div>
-        <div class="video">
-          <iframe src="https://www.youtube.com/embed/LAB2_VIDEO_ID" title="Lab 2 video: Interaction" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <div class="shots">
+          <figure>
+            <a href="images/lab2-1.png" target="_blank"><img src="images/lab2-1.png" alt="Lab 2 screenshot: Before typing in the text field"></a>
+            <figcaption>Lab 2: Before typing in the text field</figcaption>
+          </figure>
+          <figure>
+            <a href="images/lab2-2.png" target="_blank"><img src="images/lab2-2.png" alt="Lab 2 screenshot: After pressing the button"></a>
+            <figcaption>Lab 2: After pressing the button</figcaption>
+          </figure>
         </div>
       </article>
 
@@ -313,12 +376,22 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
         <div class="stage" aria-hidden="true"><svg viewBox="0 0 240 240"><use href="#sapling"/></svg></div>
         <div class="lab-text">
           <h3>Lab 3: Material Design</h3>
-          <p>Styling the app with Material colours, type and components.</p>
+          <p>Colour, type, shape and animation.</p>
+          <div class="video">
+            <iframe src="https://www.youtube.com/embed/LAB3_VIDEO_ID" title="Lab 3 video: Material Design" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
           <h4>Reflection</h4>
-          <p><span class="slot">[Write your Lab 3 reflection, 2–3 sentences.]</span></p>
+          <p>I learned to give an app one consistent look with custom colours, typography, shapes and Cards. Small animations also showed me how motion can make an app easier to follow. I carried this into StudySapling with a green theme in light and dark versions, which now colours this page too.</p>
         </div>
-        <div class="video">
-          <iframe src="https://www.youtube.com/embed/LAB3_VIDEO_ID" title="Lab 3 video: Material Design" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <div class="shots">
+          <figure>
+            <a href="images/lab3-1.png" target="_blank"><img src="images/lab3-1.png" alt="Lab 3 screenshot: Screen with the custom theme"></a>
+            <figcaption>Lab 3: Screen with the custom theme</figcaption>
+          </figure>
+          <figure>
+            <a href="images/lab3-2.png" target="_blank"><img src="images/lab3-2.png" alt="Lab 3 screenshot: Card and animation in use"></a>
+            <figcaption>Lab 3: Card and animation in use</figcaption>
+          </figure>
         </div>
       </article>
 
@@ -327,12 +400,22 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
         <div class="stage" aria-hidden="true"><svg viewBox="0 0 240 240"><use href="#young"/></svg></div>
         <div class="lab-text">
           <h3>Lab 4: Navigation</h3>
-          <p>Connecting several screens so users can move between them.</p>
+          <p>Navigation Compose and ViewModel.</p>
+          <div class="video">
+            <iframe src="https://www.youtube.com/embed/LAB4_VIDEO_ID" title="Lab 4 video: Navigation" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
           <h4>Reflection</h4>
-          <p><span class="slot">[Write your Lab 4 reflection, 2–3 sentences.]</span></p>
+          <p>This lab moved me from one screen to several, with routes in Navigation Compose and data shared through a ViewModel. The key idea was that screens should read from one shared place instead of keeping their own copies. In StudySapling, all six Project 1 screens share one ViewModel, so finishing a task also updates the sapling.</p>
         </div>
-        <div class="video">
-          <iframe src="https://www.youtube.com/embed/LAB4_VIDEO_ID" title="Lab 4 video: Navigation" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <div class="shots">
+          <figure>
+            <a href="images/lab4-1.png" target="_blank"><img src="images/lab4-1.png" alt="Lab 4 screenshot: First screen"></a>
+            <figcaption>Lab 4: First screen</figcaption>
+          </figure>
+          <figure>
+            <a href="images/lab4-2.png" target="_blank"><img src="images/lab4-2.png" alt="Lab 4 screenshot: Second screen with the shared data"></a>
+            <figcaption>Lab 4: Second screen with the shared data</figcaption>
+          </figure>
         </div>
       </article>
 
@@ -341,12 +424,22 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
         <div class="stage" aria-hidden="true"><svg viewBox="0 0 240 240"><use href="#mighty"/></svg></div>
         <div class="lab-text">
           <h3>Lab 5: Room</h3>
-          <p>Saving data on the phone so it is still there after the app closes.</p>
+          <p>Saving data with Room.</p>
+          <div class="video">
+            <iframe src="https://www.youtube.com/embed/LAB5_VIDEO_ID" title="Lab 5 video: Room" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
           <h4>Reflection</h4>
-          <p><span class="slot">[Write your Lab 5 reflection, 2–3 sentences.]</span></p>
+          <p>This lab showed me how the Entity, DAO, Repository and ViewModel work together to save data on the phone. The biggest lesson was the difference between data in memory and data in storage. My Project 1 app lost its tasks when it closed, so I could see exactly what Room solves.</p>
         </div>
-        <div class="video">
-          <iframe src="https://www.youtube.com/embed/LAB5_VIDEO_ID" title="Lab 5 video: Room" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <div class="shots">
+          <figure>
+            <a href="images/lab5-1.png" target="_blank"><img src="images/lab5-1.png" alt="Lab 5 screenshot: Data being added"></a>
+            <figcaption>Lab 5: Data being added</figcaption>
+          </figure>
+          <figure>
+            <a href="images/lab5-2.png" target="_blank"><img src="images/lab5-2.png" alt="Lab 5 screenshot: Data still there after reopening the app"></a>
+            <figcaption>Lab 5: Data still there after reopening the app</figcaption>
+          </figure>
         </div>
       </article>
     </div>
@@ -368,10 +461,19 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
         <p class="which">Project 1: Lab 4 and working features</p>
         <p>An Android study planner. Add tasks, keep a class timetable, and watch a sapling grow as you finish your work.</p>
         <h4>Problem statement</h4>
-        <p><span class="slot">[Write the problem Project 1 solves, 1–2 sentences.]</span></p>
+        <p>Students juggle assignments and classes with different dates, and it is easy to lose track or lose motivation. StudySapling supports SDG 4 by keeping tasks and timetable in one place and turning every finished task into visible growth.</p>
+        <h4>Six screens</h4>
+        <ul>
+          <li><b>Home:</b> greeting, sapling and the next three tasks</li>
+          <li><b>Tasks:</b> every task and how many are done</li>
+          <li><b>Add task:</b> title, description, due date and priority</li>
+          <li><b>Task details:</b> mark as done or delete</li>
+          <li><b>Classes:</b> weekly timetable</li>
+          <li><b>Progress:</b> completion rate and growth stage</li>
+        </ul>
         <h4>Lessons learned</h4>
-        <p><span class="slot">[Write what you learned from Project 1, 2–3 sentences.]</span></p>
-        <div class="btn-row"><a class="btn" href="https://github.com/Luqluq05/PROJECT1_REPO" target="_blank" rel="noopener" aria-label="View Project 1 on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>View on GitHub</a></div>
+        <p>I learned how Navigation Compose and one shared ViewModel hold a multi-screen app together: marking a task as done on one screen also grows the sapling on another. Tasks lived only in memory, so I saw why an app needs real storage. The feedback I received was to let users edit a task, which taught me to plan for changing data as well as adding and deleting it.</p>
+        <div class="btn-row"><a class="btn" href="https://github.com/Luqluq05/A212247_MuhammadLuqman_Norizal_Project1" target="_blank" rel="noopener" aria-label="View Project 1 on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>View on GitHub</a></div>
       </article>
 
       <!-- PROJECT 2 -->
@@ -381,12 +483,19 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
         </div>
         <h3>StudySapling, version 2</h3>
         <p class="which">Project 2: Lab 5, API, sensors and cloud</p>
-        <p><span class="slot">[Describe what Project 2 adds, 1 sentence.]</span></p>
+        <p>The same study planner, now with a bookshelf. Scan a book, save it, and share it with other students.</p>
         <h4>Problem statement</h4>
-        <p><span class="slot">[Write the problem Project 2 solves, 1–2 sentences.]</span></p>
+        <p>Students also need books to learn, but typing in book details by hand is slow, and it is hard to know which books other students have. StudySapling supports SDG 4 by letting students scan an ISBN barcode, get the book's details automatically, and list books on a shared community shelf.</p>
+        <h4>How a book moves through the app</h4>
+        <ol>
+          <li><b>Scan:</b> the camera reads the ISBN barcode</li>
+          <li><b>Look up:</b> the Open Library API returns the book's details</li>
+          <li><b>Save:</b> Room keeps it on a private bookshelf that works offline</li>
+          <li><b>Share:</b> Firebase Firestore puts it on the community shelf</li>
+        </ol>
         <h4>Lessons learned</h4>
-        <p><span class="slot">[Write what you learned from Project 2, 2–3 sentences.]</span></p>
-        <div class="btn-row"><a class="btn" href="https://github.com/Luqluq05/PROJECT2_REPO" target="_blank" rel="noopener" aria-label="View Project 2 on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>View on GitHub</a></div>
+        <p>I learned to connect a sensor, a web API, a local database and a cloud database in one flow, where each step depends on the one before it. The clearest lesson was choosing where data belongs: personal books stay in Room so they are available offline, while shared books go to Firestore so other students can see them.</p>
+        <div class="btn-row"><a class="btn" href="https://github.com/Luqluq05/A212247_MuhammadLuqman_Norizal_Project2" target="_blank" rel="noopener" aria-label="View Project 2 on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>View on GitHub</a></div>
       </article>
 
     </div>
@@ -397,7 +506,14 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
 <section class="reflection" id="reflection" aria-labelledby="reflection-h">
   <div class="wrap">
     <h2 id="reflection-h">Reflection and learning journey</h2>
-    <p><span class="slot">[Write your overall reflection here, 3–4 sentences: where you started, what was hardest, what changed, and what you want to build next.]</span></p>
+    <div>
+      <h3>How I grew</h3>
+      <p>In Lab 1, I was working out how Row, Column and Box fit together on one screen. Each lab then added a layer: state in Lab 2, a consistent theme in Lab 3, several screens in Lab 4 and saved data in Lab 5. Project 1 turned the first four into a six-screen app, and Project 2 took it beyond the phone with an API, the camera and the cloud.</p>
+      <h3>What challenged me</h3>
+      <p>Layouts were my first challenge, and experimenting with them taught me more than reading about them. The harder challenge was connecting parts that each work alone, such as a scanner, an API and two databases, so that data moves correctly from one to the next. <span class="slot">[Describe one real problem you hit in Project 2 and how you fixed it, 1–2 sentences.]</span></p>
+      <h3>What it means for SDG 4</h3>
+      <p>Working on one goal across two projects changed how I see quality education. Project 1 looked at a student's own habits: planning work and finishing it. Project 2 looks at access, because a book that one student has finished with can help another. I now think about who a feature helps before I think about how to build it.</p>
+    </div>
   </div>
 </section>
 
@@ -418,16 +534,31 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
         <h3>App structure</h3>
         <ul>
           <li>Navigation Compose</li>
-          <li>ViewModel and Compose state</li>
-          <li>Room</li>
+          <li>ViewModel</li>
+          <li>State: remember, mutableStateOf, StateFlow</li>
         </ul>
       </div>
       <div>
-        <h3>API, sensors and cloud</h3>
+        <h3>Data</h3>
         <ul>
-          <li><span class="slot">[API library, e.g. Retrofit]</span></li>
-          <li><span class="slot">[Sensor or camera, e.g. CameraX]</span></li>
-          <li><span class="slot">[Cloud, e.g. Firebase Firestore]</span></li>
+          <li>Room, with Entity and DAO</li>
+          <li>Repository pattern</li>
+          <li>Firebase Firestore</li>
+        </ul>
+      </div>
+      <div>
+        <h3>API and camera</h3>
+        <ul>
+          <li>REST APIs</li>
+          <li><span class="slot">[Retrofit, or what you used to call the API]</span></li>
+          <li><span class="slot">[ML Kit or CameraX, whichever scans the ISBN]</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Tools</h3>
+        <ul>
+          <li>Android Studio</li>
+          <li>Git and GitHub</li>
         </ul>
       </div>
     </div>
@@ -437,7 +568,7 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
 <!-- ==================== RESOURCES ==================== -->
 <section class="resources" id="resources" aria-labelledby="resources-h">
   <div class="wrap">
-    <h2 id="resources-h">Resources</h2>
+    <h2 id="resources-h">Resources and references</h2>
     <div class="res">
       <div>
         <h3>Libraries and APIs</h3>
@@ -447,14 +578,22 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
           <li><a href="https://developer.android.com/develop/ui/compose/navigation">Navigation Compose</a>, for moving between screens</li>
           <li><a href="https://developer.android.com/topic/libraries/architecture/viewmodel">ViewModel</a>, for sharing state across screens</li>
           <li><a href="https://developer.android.com/training/data-storage/room">Room</a>, for storing data on the phone</li>
-          <li><span class="slot">[Project 2 API: name, link and what it is for]</span></li>
-          <li><span class="slot">[Project 2 cloud or sensor library: name, link and what it is for]</span></li>
+          <li><a href="https://firebase.google.com/docs/firestore">Firebase Firestore</a>, for the shared community shelf</li>
+          <li><a href="https://openlibrary.org/developers/api">Open Library API</a>, for book details by ISBN</li>
+          <li><a href="https://developers.google.com/ml-kit/vision/barcode-scanning/android">ML Kit barcode scanning guide</a>, for reading ISBN barcodes</li>
+          <li><a href="https://m3.material.io/theme-builder/">Material Theme Builder</a>, for the app's colour scheme</li>
         </ul>
       </div>
       <div>
+        <h3>Folders and code</h3>
+        <ul class="folders">
+          <li><a href="LABS_FOLDER_LINK" target="_blank" rel="noopener">Labs 1 to 5 folder</a></li>
+          <li><a href="https://github.com/Luqluq05/A212247_MuhammadLuqman_Norizal_Project1" target="_blank" rel="noopener">Project 1 on GitHub</a></li>
+          <li><a href="https://github.com/Luqluq05/A212247_MuhammadLuqman_Norizal_Project2" target="_blank" rel="noopener">Project 2 on GitHub</a></li>
+        </ul>
         <h3>AI assistance</h3>
-        <p>The HTML and CSS of this portfolio page were generated with Claude, an AI assistant by Anthropic.</p>
-        <p><span class="slot">[Say how you used AI in your labs and projects, and how you checked its output.]</span></p>
+        <p>I used Claude, an AI assistant by Anthropic, for help with Projects 1 and 2, to generate the HTML and CSS of this page, and to draft and edit its text.</p>
+        <p><span class="slot">[Say how you checked and understood what the AI gave you, 1 sentence.]</span></p>
       </div>
     </div>
   </div>
@@ -489,7 +628,40 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
       return;
     }
     var m=src.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/live\/|\/embed\/)([\w-]{11})/);
-    if(m&&src.indexOf('/embed/'+m[1])===-1) f.src='https://www.youtube.com/embed/'+m[1];
+    if(m){
+      if(src.indexOf('/embed/'+m[1])===-1) f.src='https://www.youtube.com/embed/'+m[1];
+      var y=document.createElement('a');
+      y.className='yt';y.href='https://youtu.be/'+m[1];y.target='_blank';y.rel='noopener';y.textContent='Open on YouTube';
+      f.parentNode.insertAdjacentElement('afterend',y);
+    }
+  });
+
+  // Links that still hold a placeholder can't be followed
+  document.querySelectorAll('a[href*="_LINK"]').forEach(function(a){a.removeAttribute('href');a.classList.add('slot')});
+
+  // Screenshots: show the expected file name until the image exists
+  document.querySelectorAll('.shots img').forEach(function(im){
+    function missing(){
+      var d=document.createElement('div');
+      d.className='no-shot';d.textContent='Screenshot goes here: '+im.getAttribute('src');
+      im.parentNode.replaceWith(d);
+    }
+    if(im.complete&&!im.naturalWidth) missing(); else im.addEventListener('error',missing);
+  });
+
+  // Add ?check to the address to list what is still missing
+  if(/[?&]check\b/.test(location.search)) addEventListener('load',function(){
+    var left=[].slice.call(document.querySelectorAll('.slot,.empty,.no-shot')),box=document.createElement('aside'),ol=document.createElement('ol');
+    box.className='todo';
+    box.innerHTML='<p><strong>'+(left.length?left.length+' things left to fill in':'Everything is filled in')+'</strong></p><p>Also open every link and video once.</p>';
+    left.forEach(function(e,i){
+      e.id=e.id||'todo-'+i;
+      var li=document.createElement('li'),a=document.createElement('a'),f=e.parentNode.querySelector('iframe');
+      a.href='#'+e.id;
+      a.textContent=e.className==='empty'?f.title:e.className==='no-shot'?e.textContent.replace('goes here: ',''):e.textContent;
+      li.appendChild(a);ol.appendChild(li);
+    });
+    box.appendChild(ol);document.body.appendChild(box);
   });
 
   // Mobile menu
