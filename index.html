@@ -148,15 +148,26 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
 .btn:hover{text-decoration:underline}
 .btn svg{width:20px;height:20px}
 
-/* Project screenshots */
-.project .shots{margin-top:12px;grid-template-columns:repeat(3,1fr);gap:12px}
+/* Project layout: full-width cards, video + lessons left, details right, gallery below */
+.pair{grid-template-columns:minmax(0,1fr)}
+.proj-top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.proj-side .btn-row{margin-top:0}
+.project h3{margin-top:0}
+.shots-h{margin-top:36px!important}
+.project .shots{margin-top:12px;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;align-items:start}
+.p2 .shots{grid-template-columns:repeat(5,minmax(0,1fr))}
+.shots figure.wide{grid-column:span 3}
+.shots figure.wide .no-shot{aspect-ratio:16/9}
 .project .shots img{border-color:transparent}
 .p1 .shots figcaption{color:rgb(255 255 255 / .85)}
 .p2 .shots figcaption{color:var(--soil)}
 .p1 .no-shot{border-color:#fff;color:#fff}
-.shots figure.wide{grid-column:1/-1}   /* landscape screenshots use the full width */
-.shots figure.wide .no-shot{aspect-ratio:16/9}
-@media (max-width:480px){.project .shots{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){
+  .proj-top{grid-template-columns:minmax(0,1fr)}
+  .project .shots,.p2 .shots{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;grid-column:auto}
+  .shots figure.wide{grid-column:1/-1}
+}
+@media (max-width:480px){.project .shots,.p2 .shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ?check list */
 .todo{position:fixed;right:16px;bottom:16px;z-index:30;width:min(360px,calc(100vw - 32px));max-height:60vh;overflow:auto;padding:18px 20px;background:#fff;color:var(--ink);border:3px solid var(--sdg);border-radius:14px}
@@ -277,7 +288,7 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
 <section class="hero" id="home" aria-labelledby="name">
   <div class="sky wrap">
     <div class="intro">
-      <h1 id="name">Muhammad Luqman bin Mohamad Jamal</h1>
+      <h1 id="name">MUHAMMAD LUQMAN BIN MOHAMAD JAMAL</h1>
       <p>I am a student at Universiti Kebangsaan Malaysia (UKM). This portfolio follows my progress in Android development with Kotlin and Jetpack Compose, from my first layout to an app that uses a database, a web API, the camera and the cloud.</p>
       <div class="goals">
         <h2>My learning goals</h2>
@@ -309,10 +320,9 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
       <div class="about">
         <dl class="facts">
           <dt>Matric no.</dt><dd>A212247</dd>
-          <dt>Programme</dt><dd><span class="slot">[Your degree programme]</span></dd>
-          <dt>Course</dt><dd>TM2213 Mobile Application Programming</dd>
+          <dt>Set</dt><dd><span class="slot">3CS-ST</span></dd>
+          <dt>Course</dt><dd>TTTM2213 Mobile Application Programming</dd>
           <dt>Instructor</dt><dd>Mohamad Norizal bin Abdullah</dd>
-          <dt>Submission</dt><dd class="long">A212247_MuhammadLuqman_Norizal_Project2</dd>
         </dl>
         <div class="sdg">
           <div class="sdg-no" aria-hidden="true">4</div>
@@ -347,7 +357,7 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
         </div>
         <div class="shots">
           <figure>
-            <a href="images/lab1-1.jpg" target="_blank"><img src="images/lab1-1.png" alt="Lab 1 screenshot: The reference app, MyStudyLife, whose main screen I studied"></a>
+            <a href="images/lab1-1.jpg" target="_blank"><img src="images/lab1-1.jpg" alt="Lab 1 screenshot: The reference app, MyStudyLife, whose main screen I studied"></a>
             <figcaption>Lab 1: The reference app, MyStudyLife, whose main screen I studied</figcaption>
           </figure>
           <figure>
@@ -468,24 +478,33 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
 
       <!-- PROJECT 1 -->
       <article class="project p1">
-        <div class="video">
-          <iframe src="https://youtu.be/4p2DsakZmto" title="Project 1 video: StudySapling" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <div class="proj-top">
+          <div class="proj-side">
+          <div class="video">
+            <iframe src="https://youtu.be/4p2DsakZmto" title="Project 1 video: StudySapling" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+            <h4>Lessons learned</h4>
+          <p>I learned how Navigation Compose and one shared ViewModel hold a multi-screen app together: marking a task as done on one screen also grows the sapling on another. Tasks lived only in memory, so I saw why an app needs real storage. The feedback I received was to let users edit a task, which taught me to plan for changing data as well as adding and deleting it.</p>
+            <div class="btn-row"><a class="btn" href="https://github.com/Luqluq05/TM2213-Mobile-App-Tasks/tree/master/A212247_MuhammadLuqman_Norizal_Project1" target="_blank" rel="noopener" aria-label="View Project 1 on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>View on GitHub</a></div>
+            </div>
+          <div class="proj-main">
+          <h3>StudySapling</h3>
+          <!-- <p class="which">Project 1: Lab 4 and working features</p> -->
+          <p>An Android study planner. Add tasks, keep a class timetable, and watch a sapling grow as you finish your work.</p>
+            <h4>Problem statement</h4>
+          <p>Students juggle assignments and classes with different dates, and it is easy to lose track or lose motivation. StudySapling supports SDG 4 by keeping tasks and timetable in one place and turning every finished task into visible growth.</p>
+            <h4>Six screens</h4>
+          <ul>
+            <li><b>Home:</b> greeting, sapling and the next three tasks</li>
+            <li><b>Tasks:</b> every task and how many are done</li>
+            <li><b>Add task:</b> title, description, due date and priority</li>
+            <li><b>Task details:</b> mark as done or delete</li>
+            <li><b>Classes:</b> weekly timetable</li>
+            <li><b>Progress:</b> completion rate and growth stage</li>
+          </ul>
+            </div>
         </div>
-        <h3>StudySapling</h3>
-        <p class="which">Project 1: Lab 4 and working features</p>
-        <p>An Android study planner. Add tasks, keep a class timetable, and watch a sapling grow as you finish your work.</p>
-        <h4>Problem statement</h4>
-        <p>Students juggle assignments and classes with different dates, and it is easy to lose track or lose motivation. StudySapling supports SDG 4 by keeping tasks and timetable in one place and turning every finished task into visible growth.</p>
-        <h4>Six screens</h4>
-        <ul>
-          <li><b>Home:</b> greeting, sapling and the next three tasks</li>
-          <li><b>Tasks:</b> every task and how many are done</li>
-          <li><b>Add task:</b> title, description, due date and priority</li>
-          <li><b>Task details:</b> mark as done or delete</li>
-          <li><b>Classes:</b> weekly timetable</li>
-          <li><b>Progress:</b> completion rate and growth stage</li>
-        </ul>
-        <h4>Screenshots</h4>
+        <h4 class="shots-h">Screenshots</h4>
         <div class="shots">
           <figure>
             <a href="images/p1-1.png" target="_blank"><img src="images/p1-1.png" alt="Project 1 screenshot: Home"></a>
@@ -512,45 +531,51 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
             <figcaption>Project 1: Progress</figcaption>
           </figure>
         </div>
-        <h4>Lessons learned</h4>
-        <p>I learned how Navigation Compose and one shared ViewModel hold a multi-screen app together: marking a task as done on one screen also grows the sapling on another. Tasks lived only in memory, so I saw why an app needs real storage. The feedback I received was to let users edit a task, which taught me to plan for changing data as well as adding and deleting it.</p>
-        <div class="btn-row"><a class="btn" href="https://github.com/Luqluq05/TM2213-Mobile-App-Tasks/tree/master/A212247_MuhammadLuqman_Norizal_Project1" target="_blank" rel="noopener" aria-label="View Project 1 on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>View on GitHub</a></div>
       </article>
 
       <!-- PROJECT 2 -->
       <article class="project p2">
-        <div class="video">
-          <iframe src="https://youtu.be/ZLMkhzINzy4" title="Project 2 video: StudySapling" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <div class="proj-top">
+          <div class="proj-side">
+          <div class="video">
+            <iframe src="https://youtu.be/ZLMkhzINzy4" title="Project 2 video: StudySapling" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+            <h4>Lessons learned</h4>
+          <p>I learned to connect a sensor, a web API, a local database and a cloud database in one flow, where each step depends on the one before it. The clearest lesson was choosing where data belongs: personal books stay in Room so they are available offline, while shared books go to Firestore so other students can see them. Adding accounts taught me to keep each student's data separate, and a Repository let me add a cloud backup without changing the screens.</p>
+            <div class="btn-row"><a class="btn" href="https://github.com/Luqluq05/TM2213-Mobile-App-Tasks/tree/master/A212247_MuhammadLuqman_Norizal_Project2" target="_blank" rel="noopener" aria-label="View Project 2 on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>View on GitHub</a></div>
+            </div>
+          <div class="proj-main">
+          <h3>StudySapling</h3>
+          <!-- <p class="which">Project 2: Lab 5, API, sensors and cloud</p> -->
+          <p>The same study planner, now with student accounts and a bookshelf. Scan a book, save it, and share it with other students.</p>
+            <h4>Problem statement</h4>
+          <p>Students also need books to learn, but typing in book details by hand is slow, and it is hard to know which books other students have. StudySapling supports SDG 4 by letting students scan an ISBN barcode, get the book's details automatically, and list books on a shared community shelf.</p>
+            <h4>How a book moves through the app</h4>
+          <ol>
+            <li><b>Scan:</b> the camera reads the ISBN barcode</li>
+            <li><b>Look up:</b> the Open Library API returns the book's details</li>
+            <li><b>Save:</b> Room keeps it on a private bookshelf that works offline</li>
+            <li><b>Share:</b> Firebase Firestore puts it on the community shelf</li>
+          </ol>
+            <h4>Ten screens</h4>
+          <ul>
+            <li><b>Login:</b> register and log in with Firebase Authentication</li>
+            <li><b>Home, Tasks, Add / edit task, Task details, Classes, Progress:</b> from Project 1, now saved in Room for each account, and tasks can be edited</li>
+            <li><b>Scan book:</b> camera barcode scanner and Open Library API</li>
+            <li><b>My bookshelf:</b> private books saved in Room</li>
+            <li><b>Community shelf:</b> shared books in Firestore, with a count of how many students recommended each one</li>
+          </ul>
+            </div>
         </div>
-        <h3>StudySapling, version 2</h3>
-        <p class="which">Project 2: Lab 5, API, sensors and cloud</p>
-        <p>The same study planner, now with student accounts and a bookshelf. Scan a book, save it, and share it with other students.</p>
-        <h4>Problem statement</h4>
-        <p>Students also need books to learn, but typing in book details by hand is slow, and it is hard to know which books other students have. StudySapling supports SDG 4 by letting students scan an ISBN barcode, get the book's details automatically, and list books on a shared community shelf.</p>
-        <h4>How a book moves through the app</h4>
-        <ol>
-          <li><b>Scan:</b> the camera reads the ISBN barcode</li>
-          <li><b>Look up:</b> the Open Library API returns the book's details</li>
-          <li><b>Save:</b> Room keeps it on a private bookshelf that works offline</li>
-          <li><b>Share:</b> Firebase Firestore puts it on the community shelf</li>
-        </ol>
-        <h4>Ten screens</h4>
-        <ul>
-          <li><b>Login:</b> register and log in with Firebase Authentication</li>
-          <li><b>Home, Tasks, Add / edit task, Task details, Classes, Progress:</b> from Project 1, now saved in Room for each account, and tasks can be edited</li>
-          <li><b>Scan book:</b> camera barcode scanner and Open Library API</li>
-          <li><b>My bookshelf:</b> private books saved in Room</li>
-          <li><b>Community shelf:</b> shared books in Firestore, with a count of how many students recommended each one</li>
-        </ul>
-        <h4>Screenshots</h4>
+        <h4 class="shots-h">Screenshots</h4>
         <div class="shots">
           <figure>
             <a href="images/p2-1.png" target="_blank"><img src="images/p2-1.png" alt="Project 2 screenshot: Login with Firebase Authentication"></a>
             <figcaption>Project 2: Login with Firebase Authentication</figcaption>
           </figure>
           <figure>
-            <a href="images/p2-2.png" target="_blank"><img src="images/p2-2.png" alt="Project 2 screenshot: Camera scanning an ISBN barcode"></a>
-            <figcaption>Project 2: Camera scanning an ISBN barcode</figcaption>
+            <a href="images/p2-2.png" target="_blank"><img src="images/p2-2.png" alt="Project 2 screenshot: Barcode Scanner"></a>
+            <figcaption>Project 2: Barcode Scanner</figcaption>
           </figure>
           <figure>
             <a href="images/p2-3.png" target="_blank"><img src="images/p2-3.png" alt="Project 2 screenshot: Book details loaded from the Open Library API"></a>
@@ -568,18 +593,15 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
             <a href="images/p2-6.png" target="_blank"><img src="images/p2-6.png" alt="Project 2 screenshot: Who recommended a book"></a>
             <figcaption>Project 2: Who recommended a book</figcaption>
           </figure>
-          <figure class="wide">
-            <a href="images/p2-7.png" target="_blank"><img src="images/p2-7.png" alt="Project 2 screenshot: Shared book in the Firestore console"></a>
-            <figcaption>Project 2: Shared book in the Firestore console</figcaption>
-          </figure>
           <figure>
             <a href="images/p2-8.png" target="_blank"><img src="images/p2-8.png" alt="Project 2 screenshot: Edit task form (Project 1 feedback)"></a>
             <figcaption>Project 2: Edit task form (Project 1 feedback)</figcaption>
           </figure>
+          <figure class="wide">
+            <a href="images/p2-7.png" target="_blank"><img src="images/p2-7.png" alt="Project 2 screenshot: Shared book in the Firestore console"></a>
+            <figcaption>Project 2: Shared book in the Firestore console</figcaption>
+          </figure>
         </div>
-        <h4>Lessons learned</h4>
-        <p>I learned to connect a sensor, a web API, a local database and a cloud database in one flow, where each step depends on the one before it. The clearest lesson was choosing where data belongs: personal books stay in Room so they are available offline, while shared books go to Firestore so other students can see them. Adding accounts taught me to keep each student's data separate, and a Repository let me add a cloud backup without changing the screens.</p>
-        <div class="btn-row"><a class="btn" href="https://github.com/Luqluq05/TM2213-Mobile-App-Tasks/tree/master/A212247_MuhammadLuqman_Norizal_Project2" target="_blank" rel="noopener" aria-label="View Project 2 on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>View on GitHub</a></div>
       </article>
 
     </div>
@@ -679,8 +701,8 @@ a{color:var(--leaf-deep);text-underline-offset:.2em}
           <li><a href="https://github.com/Luqluq05/TM2213-Mobile-App-Tasks/tree/master/A212247_MuhammadLuqman_Norizal_Project2" target="_blank" rel="noopener">Project 2 on GitHub</a></li>
         </ul>
         <h3>AI assistance</h3>
-        <p>I used Claude, an AI assistant by Anthropic, for help with Projects 1 and 2, to generate the HTML and CSS of this page, and to draft and edit its text.</p>
-        <p><span class="slot">[Say how you checked and understood what the AI gave you, 1 sentence. For example: I tested every feature on my phone and read through the code until I could explain and change it myself.]</span></p>
+        <p>I used Claude AI to help me create an e-Portfolio website. I also used Chatgpt to help me understand a concept and teach me how to implement the codes.</p>
+        <!-- <p><span class="slot">[Say how you checked and understood what the AI gave you, 1 sentence. For example: I tested every feature on my phone and read through the code until I could explain and change it myself.]</span></p> -->
       </div>
     </div>
   </div>
