@@ -1,52 +1,43 @@
-# Mobile Application Programming e-Portfolio
+# A212247_MuhammadLuqman_Norizal_Project2: e-Portfolio
 
-My e-Portfolio for TTTM2213 Mobile Application Programming. It collects my five Android labs, my two projects, and what I learned from them.
+**Muhammad Luqman · A212247 · Instructor: Norizal**
+TM2213 Mobile Application Programming · FTSM, Universiti Kebangsaan Malaysia
 
-**Live site:** https://luqluq05.github.io/PORTFOLIO_REPO/
+This repository hosts my TM2213 e-Portfolio, a single-page website published with GitHub Pages. It collects my lab and project videos, screenshots and reflections in one place.
 
-| | |
+🌐 **Live e-Portfolio:** https://luqluq05.github.io/A212247_MuhammadLuqman_Norizal_Project2/
+
+💻 **Source code for all labs and projects:** [TM2213-Mobile-App-Tasks](https://github.com/Luqluq05/TM2213-Mobile-App-Tasks)
+
+## 🌱 About my app: StudySapling
+
+StudySapling is a study planner for **SDG 4: Quality Education**, inspired by *MyStudyLife*. Students organise their tasks, classes and study books, share useful books on a Community Shelf, and grow a virtual sapling as they complete their work. Project 2 adds Room, Firebase Firestore and Authentication, the Open Library API and a camera barcode scanner.
+
+## 📑 What's in the e-Portfolio
+
+| Section | Contents |
 |---|---|
-| **Name** | Muhammad Luqman bin Mohamad Jamal |
-| **Matric no.** | A212247 |
-| **Instructor** | Mohamad Norizal bin Abdullah |
-| **SDG** | SDG 4: Quality Education |
+| Home | Student profile, introduction, learning goals and chosen SDG |
+| Labs | Lab 1 (UI), Lab 2 (Interaction), Lab 3 (Material Design), Lab 4 (Navigation), Lab 5 (Room): screenshots, YouTube video and reflection for each |
+| Projects | Project 1 and Project 2: problem statement, YouTube VSR, GitHub link and lessons learned |
+| Reflection | My learning journey from Lab 1 to Project 2, challenges and SDG impact |
+| Skills | Technologies I can use confidently |
+| Resources | APIs, libraries and acknowledgement of AI assistance |
 
-## Labs
+All videos are hosted on YouTube as **Unlisted**.
 
-| Lab | Topic | Video |
-|---|---|---|
-| 1 | UI | [Watch](LAB1_VIDEO_LINK) |
-| 2 | Interaction | [Watch](LAB2_VIDEO_LINK) |
-| 3 | Material Design | [Watch](LAB3_VIDEO_LINK) |
-| 4 | Navigation | [Watch](LAB4_VIDEO_LINK) |
-| 5 | Room | [Watch](LAB5_VIDEO_LINK) |
+## 📂 Repository files
 
-## Projects
+| File | Purpose |
+|---|---|
+| `index.html` | The whole e-Portfolio website (HTML, CSS and JavaScript in one file) |
+| `README.md` | This file |
 
-### Project 1: StudySapling
+## ⚙️ How it is published
 
-An Android study planner. Add tasks, keep a class timetable, and watch a sapling grow as you finish your work.
+The site is served by **GitHub Pages** from this repository (Settings → Pages → Deploy from a branch, root folder). Any change committed to `index.html` goes live within 1–2 minutes.
 
-- **Built with:** Kotlin, Jetpack Compose, Material Design 3, Navigation Compose, ViewModel
-- **Code:** [GitHub repository](https://github.com/Luqluq05/PROJECT1_REPO)
-- **Video:** [Watch](PROJECT1_VIDEO_LINK)
+## 📚 Acknowledgements
 
-### Project 2: StudySapling, version 2
-
-[Describe what Project 2 adds, 1 sentence.]
-
-- **Built with:** Room, [API library], [sensor or camera library], [cloud service]
-- **Code:** [GitHub repository](https://github.com/Luqluq05/PROJECT2_REPO)
-- **Video:** [Watch](PROJECT2_VIDEO_LINK)
-
-## About this site
-
-The whole site is one file, `index.html`, with its CSS, JavaScript, fonts and drawings built in. There is nothing to install or build. It is hosted on GitHub Pages.
-
-The colours come from the StudySapling app theme, with the SDG 4 red as an accent. The five plant stages beside the labs are the growth stages from the app.
-
-## Acknowledgements
-
-- Fonts: Gabarito and Atkinson Hyperlegible Next, both under the SIL Open Font License.
-- The portfolio page and this README were generated with Claude, an AI assistant by Anthropic.
-- [Say how you used AI in your labs and projects, and how you checked its output.]
+- Built with HTML, CSS and JavaScript, following the course's *e-Portfolio HTML Generation & GitHub Pages Guide*
+- AI assistance (Claude) was used to help generate and edit the website and this README
